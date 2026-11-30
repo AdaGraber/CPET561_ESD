@@ -36,14 +36,15 @@ uint8 sw0On = 0;
 uint8 sw1On = 0;
 
 
-#define FIRST_TIME         1                // 1= means it is the first time running, so the file is loaded in SRAM
+#define FIRST_TIME         0                // 1= means it is the first time running, so the file is loaded in SRAM
 
 //set up pointers to peripherals
 uint16* SdramPtr    = (uint16*)NEW_SDRAM_CONTROLLER_0_BASE;
-uint16* AudioPtr    = (uint16*)AUDIO_0_BASE;
+uint32* AudioPtr    = (uint32*)AUDIO_0_BASE;
 uint32* TimerPtr    = (uint32*)TIMER_0_BASE;
 uint32* PinPtr      = (uint32*)PIN_BASE;
 uint8* swPtr = (uint8*)SW_BASE;
+uint16* filterPtr = (uint16*)AUDIO_FILTER_0_BASE;
 
 
 
@@ -63,27 +64,28 @@ void timer_isr(void *context)
         *PinPtr = TOGGLE;
 
 		if(sw1On == 0 && sw0On == 1){ //low pass filter enable
-			*(AudioPtr + 1) = 0;
+			*(filterPtr + 1) = 0;
 		}
 		else if(sw1On == 1 && sw0On == 0){ //high pass filter enable
-			*(AudioPtr + 1) = 1;
+			*(filterPtr + 1) = 1;
 		}
 
 
 	    if (SAMPLE_CNT < MAX_SAMPLES)
 	    {
-			
+
 			if((sw1On || sw0On) == 1){
-				*AudioPtr = SdramPtr[SAMPLE_CNT++];
-				left_sample = *AudioPtr;
+				*filterPtr = SdramPtr[SAMPLE_CNT];
+				left_sample = *filterPtr;
+				right_sample = left_sample;
 			}
 			else{
-	    		left_sample = SdramPtr[SAMPLE_CNT++];  //read left side sample first
+	    		left_sample = SdramPtr[SAMPLE_CNT];  //read left side sample first
+				right_sample = left_sample;
 			}
-
+			SAMPLE_CNT++;
 	    	if (CHANNELS == 2)                       //only read right sample if stereo mode
 	    	{
-	    		right_sample = SdramPtr[SAMPLE_CNT++];
 	    		AudioPtr[3] = right_sample;       //in stereo, output to both sides
 	    	    AudioPtr[2] = left_sample;
 	    	}
@@ -106,17 +108,17 @@ void timer_isr(void *context)
 //this is the function for the switches isr, which checks if sw1 or sw0 is flipped and setting it
 //to a high or low pass filter respectively.
 void sw_isr(void *context){
-	if((*(swPtr+12) & 0x01) == 1){//checks if sw0 is high, if it is set var to 1, if not to 0
+	if((*(swPtr) & 0x01)){//checks if sw0 is high, if it is set var to 1, if not to 0
 		sw0On = 1;
 	}
-	else if((*(swPtr+12) & 0x01) == 0) {
+	else {
 		sw0On = 0;
 	}
 
-	if((*(swPtr+12) & 0x02) == 1){ //checks if sw1 is high, if it is set var to 1, if not to 0
+	if((*(swPtr) & 0x02)){ //checks if sw1 is high, if it is set var to 1, if not to 0
 		sw1On = 1;
 	}
-	else if ((*(swPtr+12) & 0x02) == 0) {
+	else {
 		sw1On = 0;
 	}
 

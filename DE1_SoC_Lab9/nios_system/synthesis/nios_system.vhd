@@ -8,26 +8,27 @@ use IEEE.numeric_std.all;
 
 entity nios_system is
 	port (
-		AUD_ADCDAT_to_the_audio_0   : in    std_logic                     := '0';             -- audio.ADCDAT
-		AUD_ADCLRCK_to_the_audio_0  : in    std_logic                     := '0';             --      .ADCLRCK
-		AUD_BCLK_to_the_audio_0     : in    std_logic                     := '0';             --      .BCLK
-		AUD_DACDAT_from_the_audio_0 : out   std_logic;                                        --      .DACDAT
-		AUD_DACLRCK_to_the_audio_0  : in    std_logic                     := '0';             --      .DACLRCK
-		clk_clk                     : in    std_logic                     := '0';             --   clk.clk
-		i2c_SDAT                    : inout std_logic                     := '0';             --   i2c.SDAT
-		i2c_SCLK                    : out   std_logic;                                        --      .SCLK
-		pin_export                  : out   std_logic;                                        --   pin.export
-		reset_reset                 : in    std_logic                     := '0';             -- reset.reset
-		sdram_addr                  : out   std_logic_vector(12 downto 0);                    -- sdram.addr
-		sdram_ba                    : out   std_logic_vector(1 downto 0);                     --      .ba
-		sdram_cas_n                 : out   std_logic;                                        --      .cas_n
-		sdram_cke                   : out   std_logic;                                        --      .cke
-		sdram_cs_n                  : out   std_logic;                                        --      .cs_n
-		sdram_dq                    : inout std_logic_vector(15 downto 0) := (others => '0'); --      .dq
-		sdram_dqm                   : out   std_logic_vector(1 downto 0);                     --      .dqm
-		sdram_ras_n                 : out   std_logic;                                        --      .ras_n
-		sdram_we_n                  : out   std_logic;                                        --      .we_n
-		sw_export                   : in    std_logic_vector(7 downto 0)  := (others => '0')  --    sw.export
+		AUD_ADCDAT_to_the_audio_0   : in    std_logic                     := '0';             --     audio.ADCDAT
+		AUD_ADCLRCK_to_the_audio_0  : in    std_logic                     := '0';             --          .ADCLRCK
+		AUD_BCLK_to_the_audio_0     : in    std_logic                     := '0';             --          .BCLK
+		AUD_DACDAT_from_the_audio_0 : out   std_logic;                                        --          .DACDAT
+		AUD_DACLRCK_to_the_audio_0  : in    std_logic                     := '0';             --          .DACLRCK
+		clk_clk                     : in    std_logic                     := '0';             --       clk.clk
+		i2c_SDAT                    : inout std_logic                     := '0';             --       i2c.SDAT
+		i2c_SCLK                    : out   std_logic;                                        --          .SCLK
+		pin_export                  : out   std_logic;                                        --       pin.export
+		reset_reset                 : in    std_logic                     := '0';             --     reset.reset
+		sdram_addr                  : out   std_logic_vector(12 downto 0);                    --     sdram.addr
+		sdram_ba                    : out   std_logic_vector(1 downto 0);                     --          .ba
+		sdram_cas_n                 : out   std_logic;                                        --          .cas_n
+		sdram_cke                   : out   std_logic;                                        --          .cke
+		sdram_cs_n                  : out   std_logic;                                        --          .cs_n
+		sdram_dq                    : inout std_logic_vector(15 downto 0) := (others => '0'); --          .dq
+		sdram_dqm                   : out   std_logic_vector(1 downto 0);                     --          .dqm
+		sdram_ras_n                 : out   std_logic;                                        --          .ras_n
+		sdram_we_n                  : out   std_logic;                                        --          .we_n
+		sdram_clk_clk               : out   std_logic;                                        -- sdram_clk.clk
+		sw_export                   : in    std_logic_vector(7 downto 0)  := (others => '0')  --        sw.export
 	);
 end entity nios_system;
 
@@ -639,7 +640,7 @@ begin
 			ref_clk_clk        => clk_clk,                            --      ref_clk.clk
 			ref_reset_reset    => reset_reset,                        --    ref_reset.reset
 			sys_clk_clk        => sys_sdram_pll_0_sys_clk_clk,        --      sys_clk.clk
-			sdram_clk_clk      => open,                               --    sdram_clk.clk
+			sdram_clk_clk      => sdram_clk_clk,                      --    sdram_clk.clk
 			reset_source_reset => sys_sdram_pll_0_reset_source_reset  -- reset_source.reset
 		);
 

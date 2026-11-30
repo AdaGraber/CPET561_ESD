@@ -59,6 +59,7 @@ ARCHITECTURE rtl OF audio_lab9 IS
 			sdram_dqm                   : out   std_logic_vector(1 downto 0);                     -- dqm
 			sdram_ras_n                 : out   std_logic;                                        -- ras_n
 			sdram_we_n                  : out   std_logic;                                        -- we_n
+			sdram_clk_clk               : out   std_logic;                                        --   sdram_clk.clk
 			sw_export                   : in    std_logic_vector(7 downto 0)  := (others => 'X')  -- export
 		);
     end component nios_system;
@@ -116,7 +117,8 @@ begin
 						sdram_dqm                     => DRAM_DQM,
 						sdram_ras_n                   => DRAM_RAS_N,
 						sdram_we_n                    => DRAM_WE_N,
-						sw_export                     => SW(7 downto 0)
+						sdram_clk_clk                 => DRAM_CLK,                                                    
+						sw_export                     => SW_d2(7 downto 0)
 			
 						);
 						

@@ -19,7 +19,8 @@ module nios_system (
 	sdram_dqm,
 	sdram_ras_n,
 	sdram_we_n,
-	sw_export);	
+	sw_export,
+	sdram_clk_clk);	
 
 	input		AUD_ADCDAT_to_the_audio_0;
 	input		AUD_ADCLRCK_to_the_audio_0;
@@ -41,4 +42,5 @@ module nios_system (
 	output		sdram_ras_n;
 	output		sdram_we_n;
 	input	[7:0]	sw_export;
+	output		sdram_clk_clk;
 endmodule
