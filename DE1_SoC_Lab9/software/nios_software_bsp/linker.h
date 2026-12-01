@@ -2,9 +2,9 @@
  * linker.h - Linker script mapping information
  *
  * Machine generated for CPU 'nios2_gen2_0' in SOPC Builder design 'nios_system'
- * SOPC Builder design path: ../../nios_system.sopcinfo
+ * SOPC Builder design path: ../../../DE1_SoC_Lab10/nios_system.sopcinfo
  *
- * Generated: Mon Nov 23 15:52:06 EST 2026
+ * Generated: Tue Dec 01 15:39:38 EST 2026
  */
 
 /*

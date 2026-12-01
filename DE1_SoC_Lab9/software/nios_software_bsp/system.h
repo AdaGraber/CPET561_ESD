@@ -2,9 +2,9 @@
  * system.h - SOPC Builder system and BSP software package information
  *
  * Machine generated for CPU 'nios2_gen2_0' in SOPC Builder design 'nios_system'
- * SOPC Builder design path: ../../nios_system.sopcinfo
+ * SOPC Builder design path: ../../../DE1_SoC_Lab10/nios_system.sopcinfo
  *
- * Generated: Tue Dec 01 14:37:25 EST 2026
+ * Generated: Tue Dec 01 15:39:38 EST 2026
  */
 
 /*
@@ -151,7 +151,7 @@
  */
 
 #define ALT_MODULE_CLASS_SW altera_avalon_pio
-#define SW_BASE 0x4021030
+#define SW_BASE 0x4021050
 #define SW_BIT_CLEARING_EDGE_REGISTER 0
 #define SW_BIT_MODIFYING_OUTPUT_REGISTER 0
 #define SW_CAPTURE 1
@@ -188,19 +188,19 @@
 #define ALT_NUM_INTERNAL_INTERRUPT_CONTROLLERS 1
 #define ALT_NUM_INTERRUPT_CONTROLLERS 1
 #define ALT_STDERR "/dev/jtag_uart_0"
-#define ALT_STDERR_BASE 0x4021068
+#define ALT_STDERR_BASE 0x4021088
 #define ALT_STDERR_DEV jtag_uart_0
 #define ALT_STDERR_IS_JTAG_UART
 #define ALT_STDERR_PRESENT
 #define ALT_STDERR_TYPE "altera_avalon_jtag_uart"
 #define ALT_STDIN "/dev/jtag_uart_0"
-#define ALT_STDIN_BASE 0x4021068
+#define ALT_STDIN_BASE 0x4021088
 #define ALT_STDIN_DEV jtag_uart_0
 #define ALT_STDIN_IS_JTAG_UART
 #define ALT_STDIN_PRESENT
 #define ALT_STDIN_TYPE "altera_avalon_jtag_uart"
 #define ALT_STDOUT "/dev/jtag_uart_0"
-#define ALT_STDOUT_BASE 0x4021068
+#define ALT_STDOUT_BASE 0x4021088
 #define ALT_STDOUT_DEV jtag_uart_0
 #define ALT_STDOUT_IS_JTAG_UART
 #define ALT_STDOUT_PRESENT
@@ -222,7 +222,7 @@
  */
 
 #define ALT_MODULE_CLASS_audio_0 altera_up_avalon_audio
-#define AUDIO_0_BASE 0x4021050
+#define AUDIO_0_BASE 0x4021070
 #define AUDIO_0_IRQ -1
 #define AUDIO_0_IRQ_INTERRUPT_CONTROLLER_ID -1
 #define AUDIO_0_NAME "/dev/audio_0"
@@ -236,7 +236,7 @@
  */
 
 #define ALT_MODULE_CLASS_audio_and_video_config_0 altera_up_avalon_audio_and_video_config
-#define AUDIO_AND_VIDEO_CONFIG_0_BASE 0x4021040
+#define AUDIO_AND_VIDEO_CONFIG_0_BASE 0x4021060
 #define AUDIO_AND_VIDEO_CONFIG_0_IRQ -1
 #define AUDIO_AND_VIDEO_CONFIG_0_IRQ_INTERRUPT_CONTROLLER_ID -1
 #define AUDIO_AND_VIDEO_CONFIG_0_NAME "/dev/audio_and_video_config_0"
@@ -250,7 +250,7 @@
  */
 
 #define ALT_MODULE_CLASS_audio_filter_0 audio_filter
-#define AUDIO_FILTER_0_BASE 0x4021070
+#define AUDIO_FILTER_0_BASE 0x4021090
 #define AUDIO_FILTER_0_IRQ -1
 #define AUDIO_FILTER_0_IRQ_INTERRUPT_CONTROLLER_ID -1
 #define AUDIO_FILTER_0_NAME "/dev/audio_filter_0"
@@ -275,7 +275,7 @@
  */
 
 #define ALT_MODULE_CLASS_jtag_uart_0 altera_avalon_jtag_uart
-#define JTAG_UART_0_BASE 0x4021068
+#define JTAG_UART_0_BASE 0x4021088
 #define JTAG_UART_0_IRQ 2
 #define JTAG_UART_0_IRQ_INTERRUPT_CONTROLLER_ID 0
 #define JTAG_UART_0_NAME "/dev/jtag_uart_0"
@@ -285,6 +285,60 @@
 #define JTAG_UART_0_TYPE "altera_avalon_jtag_uart"
 #define JTAG_UART_0_WRITE_DEPTH 64
 #define JTAG_UART_0_WRITE_THRESHOLD 8
+
+
+/*
+ * key configuration
+ *
+ */
+
+#define ALT_MODULE_CLASS_key altera_avalon_pio
+#define KEY_BASE 0x4021030
+#define KEY_BIT_CLEARING_EDGE_REGISTER 0
+#define KEY_BIT_MODIFYING_OUTPUT_REGISTER 0
+#define KEY_CAPTURE 1
+#define KEY_DATA_WIDTH 4
+#define KEY_DO_TEST_BENCH_WIRING 0
+#define KEY_DRIVEN_SIM_VALUE 0
+#define KEY_EDGE_TYPE "RISING"
+#define KEY_FREQ 50000000
+#define KEY_HAS_IN 1
+#define KEY_HAS_OUT 0
+#define KEY_HAS_TRI 0
+#define KEY_IRQ 3
+#define KEY_IRQ_INTERRUPT_CONTROLLER_ID 0
+#define KEY_IRQ_TYPE "EDGE"
+#define KEY_NAME "/dev/key"
+#define KEY_RESET_VALUE 0
+#define KEY_SPAN 16
+#define KEY_TYPE "altera_avalon_pio"
+
+
+/*
+ * ledr configuration
+ *
+ */
+
+#define ALT_MODULE_CLASS_ledr altera_avalon_pio
+#define LEDR_BASE 0x4021020
+#define LEDR_BIT_CLEARING_EDGE_REGISTER 0
+#define LEDR_BIT_MODIFYING_OUTPUT_REGISTER 0
+#define LEDR_CAPTURE 0
+#define LEDR_DATA_WIDTH 8
+#define LEDR_DO_TEST_BENCH_WIRING 0
+#define LEDR_DRIVEN_SIM_VALUE 0
+#define LEDR_EDGE_TYPE "NONE"
+#define LEDR_FREQ 50000000
+#define LEDR_HAS_IN 0
+#define LEDR_HAS_OUT 1
+#define LEDR_HAS_TRI 0
+#define LEDR_IRQ -1
+#define LEDR_IRQ_INTERRUPT_CONTROLLER_ID -1
+#define LEDR_IRQ_TYPE "NONE"
+#define LEDR_NAME "/dev/ledr"
+#define LEDR_RESET_VALUE 0
+#define LEDR_SPAN 16
+#define LEDR_TYPE "altera_avalon_pio"
 
 
 /*
@@ -361,7 +415,7 @@
  */
 
 #define ALT_MODULE_CLASS_pin altera_avalon_pio
-#define PIN_BASE 0x4021020
+#define PIN_BASE 0x4021040
 #define PIN_BIT_CLEARING_EDGE_REGISTER 0
 #define PIN_BIT_MODIFYING_OUTPUT_REGISTER 0
 #define PIN_CAPTURE 0
@@ -388,13 +442,13 @@
  */
 
 #define ALT_MODULE_CLASS_sysid altera_avalon_sysid_qsys
-#define SYSID_BASE 0x4021060
+#define SYSID_BASE 0x4021080
 #define SYSID_ID 103
 #define SYSID_IRQ -1
 #define SYSID_IRQ_INTERRUPT_CONTROLLER_ID -1
 #define SYSID_NAME "/dev/sysid"
 #define SYSID_SPAN 8
-#define SYSID_TIMESTAMP 1796153586
+#define SYSID_TIMESTAMP 1796157111
 #define SYSID_TYPE "altera_avalon_sysid_qsys"
 
 

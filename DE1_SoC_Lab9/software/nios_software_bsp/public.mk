@@ -86,7 +86,7 @@ ACDS_VERSION := 18.1
 
 # Qsys--generated SOPCINFO file. Required for resolving node instance ID's with 
 # design component names. 
-SOPCINFO_FILE := $(ABS_BSP_ROOT_DIR)/../../nios_system.sopcinfo
+SOPCINFO_FILE := $(ABS_BSP_ROOT_DIR)/../../../DE1_SoC_Lab10/nios_system.sopcinfo
 
 # Big-Endian operation. 
 # setting BIG_ENDIAN is false
@@ -152,14 +152,14 @@ SOPC_SYSID_FLAG += --id=103
 ELF_PATCH_FLAG  += --id 103
 
 # The SOPC System ID Base Address 
-# setting SOPC_SYSID_BASE_ADDRESS is 0x4021060
-SOPC_SYSID_FLAG += --sidp=0x4021060
-ELF_PATCH_FLAG  += --sidp 0x4021060
+# setting SOPC_SYSID_BASE_ADDRESS is 0x4021080
+SOPC_SYSID_FLAG += --sidp=0x4021080
+ELF_PATCH_FLAG  += --sidp 0x4021080
 
 # The SOPC Timestamp 
-# setting SOPC_TIMESTAMP is 1796153586
-SOPC_SYSID_FLAG += --timestamp=1796153586
-ELF_PATCH_FLAG  += --timestamp 1796153586
+# setting SOPC_TIMESTAMP is 1796157111
+SOPC_SYSID_FLAG += --timestamp=1796157111
+ELF_PATCH_FLAG  += --timestamp 1796157111
 
 # Enable JTAG UART driver to recover when host is inactive causing buffer to 
 # full without returning error. Printf will not fail with this recovery. none 
