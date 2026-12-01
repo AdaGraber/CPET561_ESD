@@ -2,8 +2,8 @@
 <sch:Settings xmlns:sch="http://www.altera.com/embeddedsw/bsp/schema">
         <BspType>hal</BspType>
         <BspVersion>default</BspVersion>
-        <BspGeneratedTimeStamp>Nov 30, 2026 3:51:18 PM</BspGeneratedTimeStamp>
-        <BspGeneratedUnixTimeStamp>1796071878955</BspGeneratedUnixTimeStamp>
+        <BspGeneratedTimeStamp>Dec 1, 2026 2:37:24 PM</BspGeneratedTimeStamp>
+        <BspGeneratedUnixTimeStamp>1796153844918</BspGeneratedUnixTimeStamp>
         <BspGeneratedLocation>C:\Users\ilg9251\Desktop\CPET561_ESD\DE1_SoC_Lab9\software\nios_software_bsp</BspGeneratedLocation>
         <BspSettingsFile>settings.bsp</BspSettingsFile>
         <SopcDesignFile>..\..\nios_system.sopcinfo</SopcDesignFile>

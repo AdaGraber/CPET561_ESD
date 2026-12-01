@@ -63,18 +63,11 @@ void timer_isr(void *context)
         }
         *PinPtr = TOGGLE;
 
-		if(sw1On == 0 && sw0On == 1){ //low pass filter enable
-			*(filterPtr + 1) = 0;
-		}
-		else if(sw1On == 1 && sw0On == 0){ //high pass filter enable
-			*(filterPtr + 1) = 1;
-		}
-
 
 	    if (SAMPLE_CNT < MAX_SAMPLES)
 	    {
 
-			if((sw1On || sw0On) == 1){
+			if((sw1On || sw0On)){
 				*filterPtr = SdramPtr[SAMPLE_CNT];
 				left_sample = *filterPtr;
 				right_sample = left_sample;
@@ -108,19 +101,25 @@ void timer_isr(void *context)
 //this is the function for the switches isr, which checks if sw1 or sw0 is flipped and setting it
 //to a high or low pass filter respectively.
 void sw_isr(void *context){
-	if((*(swPtr) & 0x01)){//checks if sw0 is high, if it is set var to 1, if not to 0
+
+	uint8 potato = *swPtr;
+
+	if(potato & 0x01){//checks if sw0 is high, if it is set var to 1, if not to 0
 		sw0On = 1;
-	}
-	else {
-		sw0On = 0;
+		*(filterPtr + 1) = 0;
 	}
 
-	if((*(swPtr) & 0x02)){ //checks if sw1 is high, if it is set var to 1, if not to 0
+	else if(potato & 0x02){ //checks if sw1 is high, if it is set var to 1, if not to 0
 		sw1On = 1;
+		*(filterPtr + 1) = 1;
 	}
-	else {
+
+	else{
+		sw0On = 0;
 		sw1On = 0;
+
 	}
+
 
 	*(swPtr + 12) = 0;
 }

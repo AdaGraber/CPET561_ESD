@@ -4,7 +4,7 @@
  * Machine generated for CPU 'nios2_gen2_0' in SOPC Builder design 'nios_system'
  * SOPC Builder design path: ../../nios_system.sopcinfo
  *
- * Generated: Mon Nov 30 15:51:19 EST 2026
+ * Generated: Tue Dec 01 14:37:25 EST 2026
  */
 
 /*
@@ -394,7 +394,7 @@
 #define SYSID_IRQ_INTERRUPT_CONTROLLER_ID -1
 #define SYSID_NAME "/dev/sysid"
 #define SYSID_SPAN 8
-#define SYSID_TIMESTAMP 1796071587
+#define SYSID_TIMESTAMP 1796153586
 #define SYSID_TYPE "altera_avalon_sysid_qsys"
 
 

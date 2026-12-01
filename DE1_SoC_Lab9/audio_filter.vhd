@@ -61,8 +61,10 @@ begin
       if (write = '1') then
         if(address = '0') then
           data_buffer <= data_in;
+          sw_reg <= sw_reg;
         else 
           sw_reg <= data_in(0);
+          data_buffer <= data_buffer;
         end if;
       else
         sw_reg <= sw_reg;

@@ -1,12 +1,12 @@
-Fitter Status : Successful - Mon Nov 30 15:50:28 2026
+Fitter Status : Successful - Tue Dec 01 14:36:27 2026
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 Revision Name : lab9
 Top-level Entity Name : audio_lab9
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 1,383 / 32,070 ( 4 % )
-Total registers : 2235
+Logic utilization (in ALMs) : 1,387 / 32,070 ( 4 % )
+Total registers : 2225
 Total pins : 104 / 457 ( 23 % )
 Total virtual pins : 0
 Total block memory bits : 543,872 / 4,065,280 ( 13 % )
